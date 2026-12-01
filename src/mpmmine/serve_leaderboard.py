@@ -203,7 +203,10 @@ class Model:
             return "0.0.0.00000000"
 
     def get_last_updated(self):
-        return datetime.datetime.fromtimestamp(self.data_path.stat().st_mtime)
+        if "leaderboard_timestamp" in self.data.columns:
+            return self.data["leaderboard_timestamp"].max()
+        else:
+            return "not available"
 
     @staticmethod
     @st.cache_data
@@ -530,8 +533,7 @@ A leaderboard of Mathematical Programming model discovery algorithms calculated 
 
         st.metric(label="MPMMine version", value=self._model.dataset_version,
                   help="The version(s) of the MPMMine dataset used to calculate the statistics.",
-                  delta=f"Last update: {self._model.get_last_updated().strftime("%Y-%m-%d %H:%M:%S")}" \
-                      if "custom_file" not in st.session_state or st.session_state["custom_file"] is None else None,
+                  delta=f"Last update: {self._model.get_last_updated()}",
                   delta_arrow="off")
         st.file_uploader("Upload custom leaderboard data",
                          type="csv",

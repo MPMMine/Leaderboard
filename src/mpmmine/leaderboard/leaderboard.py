@@ -1,8 +1,8 @@
-import json
+import datetime as dt
 import logging
+from math import sqrt
 from pathlib import Path
 from typing import Generator
-from math import sqrt
 
 import numpy as np
 import pandas as pd
@@ -84,6 +84,7 @@ class Leaderboard:
             solution_count=pd.NamedAgg(column="solution_count", aggfunc="mean"),  # total number of feasible solutions
             # other
             results_path=pd.NamedAgg(column="results_path", aggfunc=Leaderboard.keep_unique_str),
+            results_timestamp=pd.NamedAgg(column="results_timestamp", aggfunc=Leaderboard.keep_unique_str),
             hostname=pd.NamedAgg(column="hostname", aggfunc=Leaderboard.keep_unique_str),
             cpu=pd.NamedAgg(column="cpu", aggfunc=Leaderboard.keep_unique_str),
             mpmmine_dataset_version=pd.NamedAgg(column="mpmmine_dataset_version", aggfunc=Leaderboard.keep_unique_str),
@@ -147,11 +148,13 @@ class Leaderboard:
             # other
             input_path=pd.NamedAgg(column="problem_instance", aggfunc=Leaderboard.keep_unique_str),
             results_path=pd.NamedAgg(column="results_path", aggfunc=Leaderboard.keep_unique_str),
+            results_timestamp=pd.NamedAgg(column="results_timestamp", aggfunc=Leaderboard.keep_unique_str),
             hostname=pd.NamedAgg(column="hostname", aggfunc=Leaderboard.keep_unique_str),
             cpu=pd.NamedAgg(column="cpu", aggfunc=Leaderboard.keep_unique_str),
             mpmmine_dataset_version=pd.NamedAgg(column="mpmmine_dataset_version", aggfunc=Leaderboard.keep_unique_str),
             mpmmine_library_version=pd.NamedAgg(column="mpmmine_library_version", aggfunc=Leaderboard.keep_unique_str),
         )
+        report["leaderboard_timestamp"] = dt.datetime.now().isoformat(timespec="seconds")
 
         metrics_df = raw_statistics.groupby(
             ["algorithm", "problem", "problem_model", "problem_instance", "train_count", "train_solutions",
@@ -305,9 +308,10 @@ class Leaderboard:
                 config_path = path / "config.json"
 
                 config = Configuration.from_file(config_path)
+                statistics_path = config.get_statistics_path()
                 # noinspection PyTypeChecker
                 run_statistics: pd.DataFrame = pd.read_csv(
-                    config.get_statistics_path(),
+                    statistics_path,
                     dtype={
                         "predicted_class": pd.BooleanDtype()
                     }
@@ -323,6 +327,8 @@ class Leaderboard:
                 run_statistics["cv_folds"] = config.cv_folds
                 run_statistics["seed"] = config.seed
                 run_statistics["results_path"] = str(path.relative_to(self.result_path))
+                results_timestamp = dt.datetime.fromtimestamp(statistics_path.stat().st_mtime)
+                run_statistics["results_timestamp"] = results_timestamp.isoformat()
 
                 statistics_chunks.append(run_statistics)
             except FileNotFoundError as e:
