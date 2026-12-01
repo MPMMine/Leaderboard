@@ -1,6 +1,6 @@
 [project]
 name = "mpmmine-leaderboard"
-version = "0.1.0.20261002"
+version = "0.2.0.20261201"
 authors = [
     { name = "Tomasz P. Pawlak", email = "tpawlak@cs.put.poznan.pl" },
     { name = "Rafał Stachowiak", email = "rstachowiak@cs.put.poznan.pl" }
