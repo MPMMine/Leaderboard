@@ -191,7 +191,7 @@ class Model:
         logging.info(f"Loading results from {path_or_file}...")
         data = pd.read_csv(path_or_file)
         if path_or_file == Model.data_path:
-            data["results_path"] = "https://github.com/MPMMine/Leaderboard/tree/main/results/" + data["results_path"]
+            data["results_path"] = "https://github.com/MPMMine/Leaderboard-results/tree/main/" + data["results_path"]
         data.index += 1  # make it 1-based indexed
         return data
 
