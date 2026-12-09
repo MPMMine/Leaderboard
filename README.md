@@ -211,7 +211,9 @@ base on an official Docker image, e.g.:
 * `eclipse-temurin:<version>` - for software written in a JVM-compatible language,
 * `mcr.microsoft.com/dotnet/sdk:<version>` - for software written in .NET (newer code), or
 * `mono:<version>` - for software written in .NET Framework (older code),
-  where `<version>` tag should be the newest version compatible with the source code.
+* `gcc:<version>-<debian_release>` and `debian:<debian_release>` for software written in C/C++,
+  where `<version>` tag should be the newest version compatible with the source code, and `<debian_version>` should be 
+  the latest Debian LTS.
 
 If source code requires compilation, the `Dockerfile` employs the
 [multi-stage build](https://docs.docker.com/build/building/multi-stage/), where the initial stage compiles

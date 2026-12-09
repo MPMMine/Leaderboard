@@ -1,0 +1,4 @@
+# Whitelist approach: ignore everything, then re-include what the build needs.
+*
+!Dockerfile
+
