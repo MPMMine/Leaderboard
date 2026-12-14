@@ -62,11 +62,13 @@ def test_dzn_to_csv(mpmmine: MPMMine):
     tmp_path = Path(tempfile.mkdtemp(prefix="test_gecs"))
 
     try:
-        csv_path = tmp_path / "training.csv"
+        training_path = tmp_path / "training.csv"
+        validation_path = tmp_path / "validation.csv"
+        test_path = tmp_path / "test.csv"
 
-        gecs._prepare_csv(train, symbols, csv_path)
+        gecs._prepare_csv(train, symbols, training_path, validation_path, test_path)
 
-        csv = pd.read_csv(csv_path)
+        csv = pd.read_csv(training_path)
 
         assert "_indexset_benefits_1" not in csv.columns
         assert "_indexset_benefits_2" not in csv.columns

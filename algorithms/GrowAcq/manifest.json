@@ -1,6 +1,6 @@
 {
   "name": "GrowAcq",
-  "description": "",
+  "description": "Interactive constraint acquisition on growing subsets of variables and bias",
   "objective": {
     "linear": false,
     "nonlinear": false
@@ -41,11 +41,36 @@
       "year": "2024",
       "month": "mar",
       "pages": "8154–8162"
+    },
+    {
+      "type": "inproceedings",
+      "citationKey": "tsouros_et_al:LIPIcs.CP.2023.36",
+      "fields": {
+        "author": "Tsouros, Dimosthenis C. and Berden, Senne and Guns, Tias",
+        "title": "Guided Bottom-Up Interactive Constraint Acquisition",
+        "booktitle": "29th International Conference on Principles and Practice of Constraint Programming (CP 2023)",
+        "pages": "36:1--36:20",
+        "series": "Leibniz International Proceedings in Informatics (LIPIcs)",
+        "isbn": "978-3-95977-300-3",
+        "issn": "1868-8969",
+        "year": 2023,
+        "volume": "280",
+        "editor": "Yap, Roland H. C.",
+        "publisher": "Schloss Dagstuhl -- Leibniz-Zentrum für Informatik",
+        "address": "Dagstuhl, Germany",
+        "url": "https://doi.org/10.4230/LIPIcs.CP.2023.36",
+        "urn": "urn:nbn:de:0030-drops-190734",
+        "doi": "10.4230/LIPIcs.CP.2023.36",
+        "keywords": "Keywords: Constraint acquisition, Constraint learning, Active learning, Modelling"
+      }
     }
   ],
   "links": {
-    "paper": "http://doi.org/10.1609/aaai.v38i8.28655",
+    "paper": "https://doi.org/10.1609/aaai.v38i8.28655",
+    "paper2": "https://doi.org/10.4230/LIPIcs.CP.2023.36",
     "repo": "https://github.com/Dimosts/ActiveConLearn",
-    "repo_fork": "https://github.com/MPMMine/Dimosts-ActiveConLearn"
+    "repo_fork": "https://github.com/MPMMine/Dimosts-ActiveConLearn",
+    "repo2": "https://github.com/CPMpy/PyConA",
+    "repo2_fork": "https://github.com/CPMpy/PyConA"
   }
 }

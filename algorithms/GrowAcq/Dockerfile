@@ -1,23 +1,14 @@
-FROM python:3.8-slim
+FROM python:3.12-slim
 
-# Install git (required to clone the repository)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    git \
-    && rm -rf /var/lib/apt/lists/*
+# Install pycona, the CPMpy-based constraint acquisition library providing the GrowAcq algorithm.
+# It pulls in CPMpy (with the OR-Tools CP-SAT solver), scikit-learn and networkx.
+RUN pip install --no-cache-dir "pycona==0.4.3"
 
 # Set the working directory
 WORKDIR /app
 
-# Clone the repository, keeping only the contents of the AAAI2024 directory
-RUN git clone --depth 1 https://github.com/MPMMine/Dimosts-ActiveConLearn.git /tmp/repo \
-    && mv /tmp/repo/AAAI2024/* /app/ \
-    && rm -rf /tmp/repo
-
-# Install the required Python packages.
-# cpmpy is pinned to 0.9.21, the newest release compatible with the code. Releases
-# >= 0.9.22 change the behavior of sum() over numpy arrays and break the
-# acquisition loop in ConAcq.py with a ValueError.
-RUN pip install --no-cache-dir numpy scikit-learn ortools "cpmpy==0.9.21"
+# Copy the oracle bridging the CA system with the adapter and the entry point starting the learning process
+COPY oracle.py main.py /app/
 
 # Default command (can be overridden at runtime)
 CMD ["sleep", "infinity"]

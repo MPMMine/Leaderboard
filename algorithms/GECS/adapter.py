@@ -272,7 +272,6 @@ class Adapter(AbstractAdapter):
 
         with output_path.open("w", encoding="utf-8") as zpl:
             # print index sets
-            key = lambda x: x.value if isinstance(x, Enum) else x
             for s in index_sets.values():
                 assert not s.var
                 values = instance_obj[s.name] if s.name in instance_obj else range(s.min, s.max + 1)
@@ -305,7 +304,7 @@ class Adapter(AbstractAdapter):
         # sets and if they are not equal to sets contained in `index_sets`, we add them to enable indexing.
         for s in symbols.values():
             for dim, bounds in enumerate(s.indices, start=1):
-                if s.collection[dim - 1] == Collection.set:
+                if s.collection[dim - 1] == Collection.set and not s.var:
                     continue
                 key = lambda x: x.value if isinstance(x, Enum) else x
                 lb = min(bounds, key=key)

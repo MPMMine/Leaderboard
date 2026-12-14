@@ -101,12 +101,14 @@ def test_set_decision_variable_round_trip(tmp_path):
         "example_obj": [{"hosts": {1, 3}, "load": 1}, {"hosts": {2}, "load": 0}],
     })
     zpl_path = tmp_path / "template.zpl"
-    csv_path = tmp_path / "training.csv"
+    training_path = tmp_path / "training.csv"
+    validation_path = tmp_path / "validation.csv"
+    test_path = tmp_path / "test.csv"
     adapter = Adapter.__new__(Adapter)
     index_sets = adapter._find_index_sets(symbols)
     adapter._prepare_zimpl_template(train, symbols, index_sets, zpl_path)
-    adapter._prepare_csv(train, symbols, csv_path)
-    rows = pd.read_csv(csv_path)
+    adapter._prepare_csv(train, symbols, training_path, validation_path, test_path)
+    rows = pd.read_csv(training_path)
     assert rows["hosts#1"].tolist() == [1, 0]
     assert rows["hosts#2"].tolist() == [0, 1]
     template = zpl_path.read_text()
