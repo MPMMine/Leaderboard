@@ -173,7 +173,7 @@ def get_algorithms() -> list[str]:
     for algorithm in all_algorithms.iterdir():
         if algorithm.is_dir() and not algorithm.name.startswith('.') and (algorithm / "manifest.json").exists():
             if algorithm.name not in \
-                    {"ARNOLD", "AutoSynthMILP", "ESOCCS", "GOCCS", "GECS"}:  # FIXME: temporary condition, for tests
+                    {"ARNOLD", "AutoSynthMILP", "COUNT-CP", "ESOCCS", "GOCCS", "GECS"}:  # FIXME: temporary condition, for tests
                 continue
             out.append(algorithm.name)
     return out
