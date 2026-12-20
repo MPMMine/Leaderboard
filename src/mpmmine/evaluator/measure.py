@@ -123,7 +123,7 @@ class ExtendedMznAnalyse(MznAnalyse):
         with instance.files() as files:
             for f in files:
                 tool_run_cmd.append(str(f))
-        proc = subprocess.run(tool_run_cmd, stderr=subprocess.PIPE, stdout=subprocess.PIPE)
+            proc = subprocess.run(tool_run_cmd, stderr=subprocess.PIPE, stdout=subprocess.PIPE)
         if proc.returncode != 0:
             raise MiniZincError(message=str(proc.stderr))
         return proc.stdout.decode("utf-8")
